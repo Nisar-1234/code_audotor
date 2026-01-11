@@ -1,0 +1,46 @@
+# AI Code Auditor Configuration
+llm:
+  provider: "anthropic"  # anthropic, openai
+  model: "claude-3-sonnet-20240229"
+  api_key_env: "ANTHROPIC_API_KEY"
+  max_tokens: 4000
+  temperature: 0.1
+
+github:
+  token_env: "GITHUB_TOKEN"
+  api_url: "https://api.github.com"
+
+sonar:
+  url: ""
+  token_env: "SONAR_TOKEN"
+  enabled: false
+
+orchestrator:
+  enabled_agents:
+    - spec_parser
+    - code_analyzer
+    - test_generator
+    - debug_agent
+    - metrics_agent
+    - report_agent
+    - qna_agent
+
+  timeouts:
+    spec_parser: 30
+    code_analyzer: 60
+    test_generator: 45
+    debug_agent: 30
+    metrics_agent: 15
+    report_agent: 30
+    qna_agent: 20
+
+quality_thresholds:
+  min_quality_score: 70
+  max_defect_density: 1.0
+  min_test_coverage: 80
+  max_complexity: 10
+
+output:
+  format: "markdown"  # markdown, json, html
+  include_code_snippets: true
+  max_snippet_lines: 10
